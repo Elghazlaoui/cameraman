@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Da4or | Professional Photography Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700&family=Montserrat:wght@300;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --pink: #EC4899; --blue: #38BDF8; --dark: #0F172A; }
+        body { background-color: var(--dark); color: white; font-family: 'Montserrat', 'Cairo', sans-serif; cursor: none; overflow-x: hidden; }
+        #cursor { width: 20px; height: 20px; border: 2px solid var(--pink); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s ease; background: rgba(236, 72, 153, 0.1); }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, var(--pink), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; }
+        .service-card:hover { background: linear-gradient(180deg, rgba(236, 72, 153, 0.1) 0%, transparent 100%); border-color: var(--pink); }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" class="max-w-[85%] max-h-[85%] rounded-lg border-2 border-white/10">
+    </div>
+
+    <nav class="fixed w-full z-50 p-5 flex justify-between items-center glass">
+        <div class="text-3xl font-black gradient-text uppercase tracking-tighter">Da4or</div>
+        <div class="flex items-center gap-6">
+            <div class="hidden lg:flex gap-8 text-xs font-bold uppercase tracking-widest">
+                <a href="#home">Home</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="contact.html" class="px-4 py-2 border border-pink-500 rounded-full hover:bg-pink-500 transition">Work with me</a>
+            </div>
+            <select onchange="changeLang(this.value)" class="bg-slate-800 text-white rounded-lg px-3 py-1 text-xs border-none outline-none">
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+                <option value="amz">ⵜⵉⴼⵉⵏⴰⵖ</option>
+            </select>
+        </div>
+    </nav>
+
+    <header id="home" class="h-screen flex flex-col justify-center items-center text-center px-4 relative">
+        <div class="absolute inset-0 opacity-20 z-[-1]">
+            <img src="https://p2.piqsels.com/preview/819/618/361/cameraman-video-camera-camera-operator-film-gear.jpg" class="w-full h-full object-cover">
+        </div>
+        <h1 class="text-7xl md:text-[10rem] font-black leading-none mb-6" data-aos="fade-down" id="hero-title">DA4OR</h1>
+        <p class="text-xl md:text-2xl text-blue-300 font-light tracking-[0.5em] uppercase" id="hero-subtitle">Visual Excellence</p>
+    </header>
+
+    <section id="portfolio" class="py-32 container mx-auto px-6">
+        <h2 class="text-5xl font-black mb-20 text-center" id="port-h">PORTFOLIO</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="text-sm font-bold uppercase tracking-widest text-pink-500">Editorial</span>
+                    <h3 class="text-lg">Urban Bloom</h3>
+                </div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-blue-500">Portrait</span><h3 class="text-lg">Shadow Soul</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-pink-500">Landscape</span><h3 class="text-lg">Peak Silence</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-blue-500">Commercial</span><h3 class="text-lg">Modern Face</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-pink-500">Wild</span><h3 class="text-lg">Mist Valley</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-blue-500">Fine Art</span><h3 class="text-lg">Forest Light</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1511765224389-37f0e77ee0eb?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-pink-500">Fashion</span><h3 class="text-lg">Vogue Series</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-blue-500">Equipment</span><h3 class="text-lg">Studio Gear</h3></div>
+            </div>
+            <div class="glass p-3 rounded-2xl group cursor-pointer" onclick="openLightbox(this)" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1493238792040-8156879bb77f?w=800" class="rounded-xl h-96 w-full object-cover group-hover:scale-105 transition duration-500">
+                <div class="mt-4 flex justify-between items-center"><span class="text-sm font-bold uppercase tracking-widest text-pink-500">Automotive</span><h3 class="text-lg">Night Ride</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-slate-900/30">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-black mb-16" id="serv-h">Professional Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="glass p-10 rounded-3xl service-card transition duration-500">
+                    <h3 class="text-2xl font-bold mb-4">Event Coverage</h3>
+                    <p class="text-slate-400">High-end documentation for weddings, fashion shows, and corporate galas.</p>
+                </div>
+                <div class="glass p-10 rounded-3xl service-card transition duration-500">
+                    <h3 class="text-2xl font-bold mb-4">Portraiture</h3>
+                    <p class="text-slate-400">Personal and professional branding portraits with creative lighting.</p>
+                </div>
+                <div class="glass p-10 rounded-3xl service-card transition duration-500">
+                    <h3 class="text-2xl font-bold mb-4">Post Production</h3>
+                    <p class="text-slate-400">Professional retouching and color grading to make every shot a masterpiece.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 border-y border-white/5">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+            <div><h4 class="text-5xl font-black text-pink-500">12</h4><p class="text-xs uppercase mt-2">Awards Won</p></div>
+            <div><h4 class="text-5xl font-black text-blue-500">500+</h4><p class="text-xs uppercase mt-2">Happy Clients</p></div>
+            <div><h4 class="text-5xl font-black text-pink-500">15</h4><p class="text-xs uppercase mt-2">Exhibitions</p></div>
+            <div><h4 class="text-5xl font-black text-blue-500">9y</h4><p class="text-xs uppercase mt-2">Experience</p></div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center opacity-40 text-xs">
+        <p>DA4OR PHOTOGRAPHY © 2026 | CASABLANCA - MOROCCO</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        function openLightbox(el) {
+            document.getElementById('lightbox-img').src = el.querySelector('img').src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        const translations = {
+            en: { heroTitle: "DA4OR", heroSubtitle: "Visual Excellence", portH: "PORTFOLIO", servH: "Professional Services" },
+            ar: { heroTitle: "داثور", heroSubtitle: "التميز البصري", portH: "معرض الأعمال", servH: "الخدمات الاحترافية" },
+            amz: { heroTitle: "ⴷⴰⵜⵓⵔ", heroSubtitle: "ⵜⵉⴼⵓⵍⴽⵉ ⵜⴰⵎⴰⵏⴰⵡⵜ", portH: "ⵜⵉⵡⵓⵔⵉⵡⵉⵏ", servH: "ⵜⵉⵏⴰⴼⵓⵜⵉⵏ ⵜⵉⵣⵣⵓⵍⴰⵏⵉⵏ" }
+        };
+
+        function changeLang(lang) {
+            document.getElementById('hero-title').innerText = translations[lang].heroTitle;
+            document.getElementById('hero-subtitle').innerText = translations[lang].heroSubtitle;
+            document.getElementById('port-h').innerText = translations[lang].portH;
+            document.getElementById('serv-h').innerText = translations[lang].servH;
+        }
+    </script>
+</body>
+</html>
